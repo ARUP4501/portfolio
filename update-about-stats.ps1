@@ -1,0 +1,15 @@
+$htmlPath = Resolve-Path ".\index.html"
+$html = [IO.File]::ReadAllText($htmlPath)
+
+$oldHtml = '<div class="flex flex-wrap gap-8 items-center mt-4"><div class="flex flex-col"><span class="text-3xl font-black text-white">2+</span><span class="text-xs text-slate-500 uppercase tracking-widest font-bold">Years Experience</span></div><div class="w-[1px] h-10 bg-white/10"></div><div class="flex flex-col"><span class="text-3xl font-black text-white">20+</span><span class="text-xs text-slate-500 uppercase tracking-widest font-bold">Global Projects</span></div><div class="w-[1px] h-10 bg-white/10"></div><div class="flex flex-col"><span class="text-3xl font-black text-white">10+</span><span class="text-xs text-slate-500 uppercase tracking-widest font-bold">Tech Mastered</span></div></div>'
+$newHtml = '<div class="flex flex-wrap gap-8 items-center mt-4"><div class="flex flex-col"><span class="text-3xl font-black text-white">Fresher</span><span class="text-xs text-slate-500 uppercase tracking-widest font-bold">Experience</span></div><div class="w-[1px] h-10 bg-white/10"></div><div class="flex flex-col"><span class="text-3xl font-black text-white">5+</span><span class="text-xs text-slate-500 uppercase tracking-widest font-bold">Global Projects</span></div></div>'
+$html = $html.Replace($oldHtml, $newHtml)
+[IO.File]::WriteAllText($htmlPath, $html, [Text.UTF8Encoding]::new($false))
+
+$jsPath = Resolve-Path ".\_next\static\chunks\app\page-3028af9e69298fba.js"
+$js = [IO.File]::ReadAllText($jsPath)
+
+$oldJs = 'children:[(0,a.jsxs)("div",{className:"flex flex-col",children:[(0,a.jsx)("span",{className:"text-3xl font-black text-white",children:"2+"}),(0,a.jsx)("span",{className:"text-xs text-slate-500 uppercase tracking-widest font-bold",children:"Years Experience"})]}),(0,a.jsx)("div",{className:"w-[1px] h-10 bg-white/10"}),(0,a.jsxs)("div",{className:"flex flex-col",children:[(0,a.jsx)("span",{className:"text-3xl font-black text-white",children:"20+"}),(0,a.jsx)("span",{className:"text-xs text-slate-500 uppercase tracking-widest font-bold",children:"Global Projects"})]}),(0,a.jsx)("div",{className:"w-[1px] h-10 bg-white/10"}),(0,a.jsxs)("div",{className:"flex flex-col",children:[(0,a.jsx)("span",{className:"text-3xl font-black text-white",children:"10+"}),(0,a.jsx)("span",{className:"text-xs text-slate-500 uppercase tracking-widest font-bold",children:"Tech Mastered"})]})'
+$newJs = 'children:[(0,a.jsxs)("div",{className:"flex flex-col",children:[(0,a.jsx)("span",{className:"text-3xl font-black text-white",children:"Fresher"}),(0,a.jsx)("span",{className:"text-xs text-slate-500 uppercase tracking-widest font-bold",children:"Experience"})]}),(0,a.jsx)("div",{className:"w-[1px] h-10 bg-white/10"}),(0,a.jsxs)("div",{className:"flex flex-col",children:[(0,a.jsx)("span",{className:"text-3xl font-black text-white",children:"5+"}),(0,a.jsx)("span",{className:"text-xs text-slate-500 uppercase tracking-widest font-bold",children:"Global Projects"})]})'
+$js = $js.Replace($oldJs, $newJs)
+[IO.File]::WriteAllText($jsPath, $js, [Text.UTF8Encoding]::new($false))
